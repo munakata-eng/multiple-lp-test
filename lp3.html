@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIコーダーズコミュニティ - 一緒に学び、成長する</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #fff8f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 3px solid #ff6b35;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff6b35;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #fff8f0 0%, #ffe8d6 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23ff6b35" opacity="0.1"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            color: #555;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            margin: 0 10px;
+        }
+
+        .cta-button:hover {
+            background: #e85a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: #ff6b35;
+            border: 2px solid #ff6b35;
+        }
+
+        .cta-secondary:hover {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .community-features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .community-features h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .community-features .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #ff6b35;
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #fff8f0 0%, #ffe8d6 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 2px solid #ffe8d6;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+            border-color: #ff6b35;
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .member-showcase {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .member-showcase h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35, #ff8c35);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .member-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .member-role {
+            color: #ff6b35;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .success-stories {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c35 100%);
+            color: white;
+        }
+
+        .success-stories h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .story-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .story-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .story-author {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .join-community {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .join-community h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .join-community p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            color: #666;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ff6b35;
+            font-weight: 600;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ff6b35;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: #ff6b35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cta-button {
+                display: block;
+                margin: 0.5rem auto;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🤝 AIコーダーズコミュニティ
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">コミュニティ</a></li>
+                <li><a href="#members">メンバー</a></li>
+                <li><a href="#stories">成功事例</a></li>
+                <li><a href="#join">参加する</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>一緒に学び、共に成長する</h1>
+                <p class="subtitle">みんなで作るAIプログラミング学習コミュニティ</p>
+                <p>
+                    一人で学習するのは大変...そんな悩みを解決！同じ目標を持つ仲間と一緒に学べる、
+                    温かくて支え合いのあるコミュニティです。初心者から上級者まで、みんなが主役です。
+                </p>
+                <a href="#" class="cta-button">今すぐ参加する</a>
+                <a href="#" class="cta-button cta-secondary">コミュニティを見る</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="community-features" id="features">
+        <div class="container">
+            <h2>コミュニティの特徴</h2>
+            <p class="section-subtitle">みんなで支え合い、一緒に成長できる環境</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">👥</span>
+                    <h3>仲間と一緒に学習</h3>
+                    <p>同じ目標を持つ仲間と一緒に学習。分からないことは気軽に質問し合える環境で、モチベーションを維持しながら学べます。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3>活発な交流</h3>
+                    <p>24時間活発なチャットでいつでも交流可能。勉強会やもくもく会なども定期的に開催し、リアルな繋がりも大切にしています。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>個別サポート</h3>
+                    <p>経験豊富なメンバーによる個別メンタリング。あなたの学習スタイルや目標に合わせたカスタマイズされたサポートを提供します。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🏆</span>
+                    <h3>成果を共有</h3>
+                    <p>作成したプロジェクトや学習成果をコミュニティで共有。みんなからのフィードバックで更なる成長を実現できます。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📚</span>
+                    <h3>豊富なリソース</h3>
+                    <p>メンバーが作成・共有する学習資料や過去の勉強会資料にアクセス可能。常に最新の情報とノウハウを共有しています。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🌱</span>
+                    <h3>初心者フレンドリー</h3>
+                    <p>プログラミング初心者でも安心。優しいメンバーが丁寧にサポートし、基礎から着実にスキルアップできる環境を提供します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="member-showcase" id="members">
+        <div class="container">
+            <h2>活躍するメンバーたち</h2>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="member-avatar">🚀</div>
+                    <h3>AI太郎さん</h3>
+                    <p class="member-role">コミュニティリーダー</p>
+                    <p>機械学習エンジニアとして3年の経験。初心者向けの勉強会を毎月開催し、多くのメンバーをサポートしています。</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">💡</div>
+                    <h3>プログラ美さん</h3>
+                    <p class="member-role">メンター</p>
+                    <p>データサイエンティスト。統計学とPythonが得意で、データ分析プロジェクトの指導を担当しています。</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">🎓</div>
+                    <h3>学習次郎さん</h3>
+                    <p class="member-role">アクティブメンバー</p>
+                    <p>プログラミング未経験から始めて6ヶ月でWebアプリを開発。現在はAI学習に挑戦中の頑張り屋さんです。</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">🌟</div>
+                    <h3>コード花子さん</h3>
+                    <p class="member-role">イベント企画</p>
+                    <p>コミュニティイベントの企画・運営が得意。みんなが楽しく学べる環境作りに力を注いでいます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="success-stories" id="stories">
+        <div class="container">
+            <h2>メンバーの成功ストーリー</h2>
+            <div class="stories-grid">
+                <div class="story-card">
+                    <p class="story-quote">
+                        "プログラミング完全初心者でしたが、コミュニティの皆さんの温かいサポートのおかげで、
+                        6ヶ月でAIを使ったWebアプリを作れるまでになりました。一人では絶対に続けられませんでした。"
+                    </p>
+                    <p class="story-author">- 会社員 Mさん (参加6ヶ月)</p>
+                </div>
+                <div class="story-card">
+                    <p class="story-quote">
+                        "勉強会で発表する機会をもらったことで、自分の理解を深めることができました。
+                        教えることで学ぶことの大切さを実感し、今では私もメンターとして活動しています。"
+                    </p>
+                    <p class="story-author">- 大学生 Tさん (参加1年)</p>
+                </div>
+                <div class="story-card">
+                    <p class="story-quote">
+                        "転職を目指していましたが、一人では不安でした。コミュニティでポートフォリオの相談や
+                        面接対策をしてもらい、念願のAIエンジニアとして転職することができました。"
+                    </p>
+                    <p class="story-author">- 元営業職 Kさん (参加8ヶ月)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="join-community" id="join">
+        <div class="container">
+            <h2>今すぐコミュニティに参加しよう</h2>
+            <p>
+                一人では続かない学習も、仲間がいれば楽しく継続できます。
+                あなたも私たちと一緒に、AIプログラミングの世界を探検しませんか？
+            </p>
+            <a href="#" class="cta-button">無料で参加する</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#" class="social-link">📱</a>
+                <a href="#" class="social-link">💬</a>
+                <a href="#" class="social-link">📺</a>
+                <a href="#" class="social-link">📧</a>
+            </div>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>コミュニティ</h3>
+                    <a href="#">参加方法</a>
+                    <a href="#">コミュニティルール</a>
+                    <a href="#">イベント情報</a>
+                    <a href="#">メンバー紹介</a>
+                </div>
+                <div class="footer-section">
+                    <h3>学習リソース</h3>
+                    <a href="#">学習ガイド</a>
+                    <a href="#">過去の勉強会</a>
+                    <a href="#">プロジェクト集</a>
+                    <a href="#">おすすめ書籍</a>
+                </div>
+                <div class="footer-section">
+                    <h3>サポート</h3>
+                    <a href="#">よくある質問</a>
+                    <a href="#">お問い合わせ</a>
+                    <a href="#">運営チーム</a>
+                    <a href="#">プライバシーポリシー</a>
+                </div>
+                <div class="footer-section">
+                    <h3>フォローする</h3>
+                    <a href="#">Twitter</a>
+                    <a href="#">Discord</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">Newsletter</a>
+                </div>
+            </div>
+            <p>&copy; 2024 AIコーダーズコミュニティ. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
